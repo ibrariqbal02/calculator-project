@@ -61,7 +61,16 @@ app.post('/api/power', (req, res) => {
     const result = Math.pow(base, exponent);
     res.json({ operation: 'power', base, exponent, result });
 });
-
+/*
+app.post('/api/percentage', (req, res) => {
+    const { num1, num2 } = req.body;
+    if (typeof num1 !== 'number' || typeof num2 !== 'number') {
+        return res.status(400).json({ error: 'Both numbers are required' });
+    }
+    const result = (num1 / 100) * num2;
+    res.json({ operation: 'percentage', num1, num2, result });
+});
+*/
 app.post('/api/square-root', (req, res) => {
     const { number } = req.body;
     if (typeof number !== 'number') {
