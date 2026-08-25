@@ -62,6 +62,7 @@ app.post('/api/power', (req, res) => {
     res.json({ operation: 'power', base, exponent, result });
 });
 
+
 app.post('/api/square-root', (req, res) => {
     const { number } = req.body;
     if (typeof number !== 'number') {
@@ -73,6 +74,23 @@ app.post('/api/square-root', (req, res) => {
     const result = Math.sqrt(number);
     res.json({ operation: 'square-root', number, result });
 });
+
+/*
+app.post('/api/factorial', (req, res) => {
+    const { number } = req.body;
+    if (typeof number !== 'number') {
+        return res.status(400).json({ error: 'Number is required' });
+    }
+    if (number < 0 || !Number.isInteger(number)) {
+        return res.status(400).json({ error: 'Number must be a non-negative integer' });
+    }
+    let result = 1;
+    for (let i = 2; i <= number; i++) {
+        result *= i;
+    }
+    res.json({ operation: 'factorial', number, result });
+});
+*/
 
 app.listen(PORT, () => {
     console.log(`Calculator API running on http://localhost:${PORT}`);
